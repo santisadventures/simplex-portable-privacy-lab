@@ -1,34 +1,55 @@
 # Technical Roadmap
 
-## v1.1 (Stability + Safety)
-- Improve message synchronization consistency.
-- Strengthen state backup/restore semantics.
-- Reduce noisy transport artifacts in UI logs.
-- Harden graceful shutdown and crash-recovery behavior.
+## v1.1 - Stability and Documentation Hardening
+Deliverables:
+- Clear architecture and communication-model documentation.
+- Expanded threat model and legal/ethical boundaries.
+- Improved runtime message/UX consistency.
 
-## v1.2 (Architecture Separation)
-- Split runtime into explicit modules:
-  - transport orchestration
-  - message domain logic
-  - local secure-state manager
-- Introduce structured logging controls with privacy-safe defaults.
-- Define clean interfaces for transport adapters.
+Acceptance criteria:
+- Reproducible build and run path documented.
+- Security limitations explicitly mapped.
 
-## v1.3 (Cross-Platform Packaging)
-- macOS: notarization/signing-friendly packaging pipeline.
-- Windows: portable executable flow with Winsock-compatible transport wrapper and host-device handling strategy.
-- Linux: POSIX-native portability path and optional host device integration patterns.
+## v1.2 - Modular Runtime Abstractions
+Deliverables:
+- `core` orchestration boundaries codified.
+- `transport` adapter boundary defined.
+- `storage` adapter boundary defined.
 
-## v1.4 (Cryptographic Layer Evolution)
-- Formalize app-layer key lifecycle model.
-- Add verifiable peer identity confirmation workflow.
-- Improve replay/downgrade defenses at protocol boundary.
-- Define stronger disappearing-message semantics with persisted deletion queues.
+Acceptance criteria:
+- Runtime can swap transport implementation behind adapter interface.
+- State handling logic isolated from transport execution logic.
 
-## v1.5 (Protocol Research Track)
-- Evaluate migration path to a Rust-first modular protocol core.
-- Consider Go prototype for interoperability experiments.
-- Publish ADRs and threat-model deltas per release.
+## v1.3 - Cross-Platform Packaging Foundation
+Deliverables:
+- macOS packaging hardening.
+- Windows portable packaging path and host-compatibility notes.
+- Linux portable packaging path and host-compatibility notes.
 
-## Long-Term Vision
-A rigorous, open privacy communications lab with reproducible experiments, auditable architecture, and security-first engineering documentation useful for both practitioners and recruiters.
+Acceptance criteria:
+- Documented bootstrap workflow for each OS family.
+- Cross-platform execution assumptions explicitly listed.
+
+## v1.4 - Cryptographic Lifecycle Ownership
+Deliverables:
+- Formal app-layer E2EE lifecycle design draft.
+- Secure key exchange workflow design.
+- Peer identity verification procedure.
+- Replay/downgrade mitigation model.
+
+Acceptance criteria:
+- Threat model mapped to explicit cryptographic controls.
+- Failure modes and residual risk documented per control.
+
+## v1.5 - Research Protocol Track
+Deliverables:
+- Protocol envelope/versioning draft.
+- ADR updates for transport and key management decisions.
+- Optional alternative runtime/protocol experiments.
+
+Acceptance criteria:
+- Versioned protocol assumptions.
+- Repeatable experiment definitions for reviewers.
+
+## Long-term direction
+A transparent, technically credible privacy communications research lab with auditable security assumptions, reproducible experiments, and cross-platform systems engineering maturity.

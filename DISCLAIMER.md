@@ -1,25 +1,24 @@
 # Ethical and Legal Disclaimer
 
-This project is a research and educational laboratory focused on privacy-preserving communication architecture.
+This project is provided for lawful research, education, and defensive privacy/security engineering.
 
-## Intended Use
-- Defensive security research
-- Architecture experimentation
+## Allowed use
+- Security architecture research
+- Threat modeling and systems analysis
 - Privacy engineering education
-- Distributed systems and threat-model analysis
+- Defensive experimentation in controlled environments
 
-## Prohibited Use
+## Prohibited use
 Do not use this project for:
 - Illegal activity
-- Harassment, abuse, or stalking
-- Unauthorized access or data theft
-- Evasion of lawful investigations
+- Harassment, stalking, abuse, or intimidation
+- Unauthorized access or data exfiltration
+- Evasion of lawful investigations or regulatory obligations
 
-## No Warranty
-This software is experimental and provided "as is".
+## Important limitations
+- This repository does not provide a guarantee of anonymity.
+- This repository does not provide legal protection for misuse.
+- This software is experimental and provided "as is".
 
-## User Responsibility
-Users are solely responsible for:
-- Compliance with local, national, and international laws
-- Safe and ethical operation
-- Proper security testing before any real-world deployment
+## User responsibility
+Users are solely responsible for lawful operation, jurisdictional compliance, and safe security testing practices.

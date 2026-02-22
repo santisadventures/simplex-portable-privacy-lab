@@ -1,151 +1,115 @@
-# Simplex Privacy Protocol: Portable Peer-to-Peer Communication Without Intermediaries
+# Simplex Privacy Protocol Research Lab: Portable Privacy-First Peer-to-Peer Communication Without Intermediaries
 
-**Privacy-First Peer-to-Peer Communication Protocol Research Lab**
+This repository is an experimental, open-source **Privacy-First Peer-to-Peer Communication Protocol Research Lab** focused on portable secure communication architecture, threat-surface transparency, and practical privacy engineering trade-offs.
 
-An open-source experimental lab for security engineers and distributed-systems practitioners researching portable, privacy-oriented communication architectures.
+## Why this research exists
+Modern messaging systems often protect content cryptographically but still expose operational metadata, trust concentration, and endpoint coupling. This lab explores a different path: portable runtime + portable identity anchored to removable media, with public privacy-oriented transport substrate, designed for auditable engineering analysis.
 
-## Executive Summary
-Most messaging ecosystems optimize usability and scale, but they often centralize metadata visibility and operational trust. This project explores a different engineering hypothesis: **portable communication identities and runtime state anchored to removable storage**, with transport handled by public privacy-oriented infrastructure.
+## Research hypothesis
+A USB-anchored communication runtime can reduce host dependency and improve portability while enabling transparent study of metadata exposure, endpoint risk, and distributed trust boundaries.
 
-This repository packages a validated MVP and presents it as a professional research lab for cybersecurity, networking, and distributed systems interviews.
-
-## Vision and Motivation
-We are building a practical research environment to study:
-- metadata exposure minimization,
-- host-independence through portable execution,
-- communication continuity across heterogeneous machines and networks,
-- operational privacy trade-offs under real threat models.
-
-## Problem It Addresses
-- Dependency on fixed host installations and centralized service operators.
-- Persistent endpoint traces when moving across devices.
-- Weakly documented threat assumptions in many practical prototypes.
-
-## Scope and Positioning
-This project is a **research and architecture lab**, not a production messenger and not an evasion toolkit.
-
-It is intentionally transparent, testable, and iterative.
-
-## Current State (Milestone 1.0)
-What works today:
-- USB-portable macOS launcher (`Chat macOS`).
-- Password-gated unlock path (Argon2-based verification in local state).
+## v1.0 milestone status (current baseline)
+### Delivered and measurable
+- Portable macOS launcher (`Chat macOS`) from USB.
+- Password-gated unlock flow with Argon2 verification.
 - Fixed peer mapping (`SESSION_A` <-> `SESSION_B`).
 - Messaging over public SimpleX infrastructure.
-- Offline queue behavior provided by SimpleX network.
-- Runtime state synchronization from temp runtime back to USB backup.
+- Offline queue behavior (recipient receives after reconnect).
+- Runtime-to-USB state synchronization on clean exit.
 
-What is not complete:
-- Formal cryptographic proof and formal protocol spec.
-- Full multi-platform native packaging parity.
-- Advanced anti-traffic-analysis defenses.
+### Current limitations (explicit)
+- MVP is polling-based and CLI-coupled.
+- Deletion semantics are best-effort.
+- No formal app-layer cryptographic protocol specification yet.
+- Endpoint compromise remains a high-impact risk.
 
-## Architectural Overview
+## Ecosystem context and niche
+This lab is not positioned as a replacement for established systems; it studies a specific architecture niche.
+
+| Ecosystem | Primary Strength | Typical Trade-off | Relevance to this lab |
+|---|---|---|---|
+| Signal | Mature secure UX and protocol maturity | Mainstream endpoint/app model | Reference for usability/security balance |
+| Briar | Resilience-focused decentralized comms patterns | Operational complexity in some scenarios | Reference for adversarial-context communication |
+| Session | Privacy-oriented metadata minimization goals | Different trust/performance trade-offs | Reference for privacy-centric architecture |
+| Tor ecosystem | Strong anonymity-routing primitives | Latency/operational complexity | Reference for traffic analysis resistance patterns |
+
+Research niche here: **portable identity/runtime architecture + threat-model-first documentation + reproducible security engineering workflow**.
+
+## Architecture overview
 ```
-+----------------------------+        +----------------------------+
-| USB Node A (SESSION_A)     |        | USB Node B (SESSION_B)     |
-|----------------------------|        |----------------------------|
-| Chat launcher              |        | Chat launcher              |
-| Rust runtime orchestration |        | Rust runtime orchestration |
-| Local identity/state cache |        | Local identity/state cache |
-| SimpleX CLI transport      |<-----> | SimpleX CLI transport      |
-+----------------------------+        +----------------------------+
-               Public privacy-oriented communication infrastructure
++-----------------------------+        +-----------------------------+
+| USB Node A (SESSION_A)      |        | USB Node B (SESSION_B)      |
+|-----------------------------|        |-----------------------------|
+| Launcher + runtime binary   |        | Launcher + runtime binary   |
+| Local state/backup artifacts|<-----> | Local state/backup artifacts|
+| SimpleX transport adapter   |        | SimpleX transport adapter   |
++-----------------------------+        +-----------------------------+
+                 Public privacy-oriented message infrastructure
 ```
 
-## Communication Model
-1. User unlocks USB runtime.
-2. Runtime initializes communication process and state.
-3. Messages are delivered through SimpleX network.
-4. If recipient is offline, messages are queued by infrastructure and delivered on reconnect.
-5. Runtime persists synchronized state back to USB on clean exit.
+Detailed docs:
+- `docs/ARCHITECTURE.md`
+- `docs/COMMUNICATION_MODEL.md`
+- `threat_model/THREAT_MODEL.md`
+- `crypto/CRYPTO_STRATEGY.md`
 
-## Cryptographic Considerations
-Current:
-- USB password verification with Argon2 hash check.
-- Encrypted message transport and queueing semantics delegated to SimpleX.
+## Communication model (current)
+1. User launches from USB and unlocks local state.
+2. Runtime boots transport process in temporary host runtime.
+3. Messages are delivered through SimpleX infrastructure.
+4. Offline recipient receives queued messages after reconnect.
+5. Runtime syncs data back to USB backup on clean shutdown.
 
-Research direction:
-- Explicit E2EE lifecycle ownership at app layer.
-- Forward secrecy and secure key exchange workflow documentation.
-- Peer identity verification UX to reduce MITM risk.
-- Replay and downgrade-resistance controls.
+## Threat model highlights
+This project explicitly tracks and documents:
+- metadata leakage and timing correlation,
+- traffic analysis windows,
+- endpoint compromise risks,
+- key management and identity continuity risks,
+- replay/downgrade attack surfaces,
+- physical USB compromise.
 
-## Threat Model
-Detailed file: [`threat_model/THREAT_MODEL.md`](/Users/santiago/Library/Mobile%20Documents/com~apple~CloudDocs/santisjoystickcoding/simplex-portable-privacy-lab/threat_model/THREAT_MODEL.md)
+See `threat_model/THREAT_MODEL.md` for adversaries, trust boundaries, residual risks, and mitigation priorities.
 
-Primary risks analyzed:
-- Metadata leakage and timing correlation.
-- Traffic analysis.
-- Endpoint compromise (keylogger/malware on host).
-- USB physical compromise.
-- Key management and identity continuity failures.
-- Replay attacks and downgrade attacks.
-
-## Security Limitations (Current)
-- Experimental lab status; not production hardening level.
-- Host trust is the largest practical risk.
-- Message deletion semantics are best-effort in current generation.
-- Full forensic trace elimination cannot be guaranteed.
-
-## Comparison Context (Conceptual)
-This project is not a replacement claim for mature ecosystems; it is a research lens.
-
-- **Signal**: mature security-focused consumer messaging.
-- **Briar**: resilient communication model for constrained/adversarial contexts.
-- **Session**: privacy-first design focused on metadata minimization.
-- **Tor ecosystem**: anonymity routing and censorship resistance primitives.
-
-This lab focuses on **portable identity/runtime architecture + threat-model transparency**.
-
-## Ethical and Legal Disclaimer
-This repository does **not** promote illegal activity, harassment, or abuse.
-
-It is intended for lawful research, education, and defensive privacy engineering.
+## Ethical and legal position
+This project is for **lawful research, education, and defensive privacy engineering**.
+It does **not** promote illegal use, abuse, harassment, or evasion of lawful investigations.
 
 See:
-- [`DISCLAIMER.md`](/Users/santiago/Library/Mobile%20Documents/com~apple~CloudDocs/santisjoystickcoding/simplex-portable-privacy-lab/DISCLAIMER.md)
-- [`SECURITY.md`](/Users/santiago/Library/Mobile%20Documents/com~apple~CloudDocs/santisjoystickcoding/simplex-portable-privacy-lab/SECURITY.md)
+- `DISCLAIMER.md`
+- `SECURITY.md`
 
-## Repository Layout
-```
-.
-├── core/          # runtime architecture boundaries
-├── network/       # transport/network model docs
-├── crypto/        # crypto strategy and key-management notes
-├── docs/          # architecture and milestone notes
-├── threat_model/  # adversary model and risk analysis
-├── tests/         # test strategy
-├── scripts/       # future automation scripts
-├── src/           # current Rust implementation
-├── tools/         # deploy/pair scripts
-└── README.md
-```
+## Repository standards and documentation
+- `SECURITY.md`: vulnerability reporting and disclosure process.
+- `DISCLAIMER.md`: legal/ethical boundaries.
+- `ROADMAP.md`: phased technical direction.
+- `CONTRIBUTING.md`: contribution expectations and PR checklist.
+- `CODE_OF_CONDUCT.md`: collaboration standards.
+- `docs/adrs/`: architecture decision records.
 
-## Build and Run
+## Future technical direction
+- Formal app-layer E2EE lifecycle design.
+- Forward secrecy and post-compromise recovery strategy.
+- Secure key exchange and peer identity verification workflow.
+- Replay/downgrade protections owned at protocol boundary.
+- Modular cross-platform abstraction layer for macOS/Windows/Linux.
+- Cleaner transport adapters and event-driven receive model.
+
+## Reproducible review path (for technical reviewers)
 ```bash
 cargo build --release
-
 ./tools/deploy_stage1_macos.sh
 ./tools/pair_usbs_simplex.sh
-
 /Volumes/SESSION_A/Chat\ macOS
 /Volumes/SESSION_B/Chat\ macOS
 ```
 
-## Roadmap
-See [`ROADMAP.md`](/Users/santiago/Library/Mobile%20Documents/com~apple~CloudDocs/santisjoystickcoding/simplex-portable-privacy-lab/ROADMAP.md).
-
-## Recruiting Relevance
-This lab demonstrates practical engineering value for:
-- Security Analyst
-- Network Engineer
-- SOC / Detection workflows
-- Threat Research
-- Distributed Systems and Platform Security roles
-
-## Milestone Documentation
-This repository documents milestone `v1.0` as the baseline and is designed for iterative architecture upgrades with auditable changes.
+## Positioning for security/networking roles
+This repository demonstrates practical artifacts relevant to:
+- Security Analysis: explicit threat modeling and honest limitation reporting.
+- Network Engineering: transport assumptions, queueing semantics, and failure handling.
+- Threat Research and SOC: adversary-centric framing and attack-surface mapping.
+- Distributed Systems Security: state synchronization, trust boundaries, and portability constraints.
 
 ## License
-MIT (see [`LICENSE`](/Users/santiago/Library/Mobile%20Documents/com~apple~CloudDocs/santisjoystickcoding/simplex-portable-privacy-lab/LICENSE)).
+MIT (`LICENSE`).

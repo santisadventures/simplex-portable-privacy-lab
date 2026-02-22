@@ -1,28 +1,29 @@
 # Security Policy
 
 ## Scope
-This repository is an experimental research lab for privacy-first portable communications over SimpleX infrastructure.
+This repository is an experimental privacy/security research lab for portable peer-to-peer communication architecture.
 
-## Supported Versions
-Current support target: `v1.x` on macOS portable flow.
+## Supported baseline
+- Active research baseline: `v1.x`.
+- Current validated operational path: macOS portable flow.
 
-## Reporting a Vulnerability
+## Responsible disclosure
 Please report security issues privately before public disclosure.
 
-Preferred report format:
+Recommended report template:
 - Summary
-- Impact
+- Impact and threat scenario
 - Reproduction steps
-- Affected files/flows
-- Suggested remediation
+- Affected files/components
+- Proposed mitigation (if available)
 
-## Disclosure Process
+## Disclosure process
 1. Acknowledge report.
-2. Reproduce and triage severity.
+2. Reproduce and assess severity.
 3. Patch and validate.
-4. Publish advisory/changelog entry.
+4. Publish coordinated advisory/changelog note.
 
-## Out of Scope (for now)
-- Nation-state grade traffic analysis resistance guarantees
-- Hardware-backed secure enclaves
-- Formal protocol verification proofs
+## Security expectations
+- This project is not production-certified.
+- Cryptographic and anonymity guarantees are intentionally conservative.
+- Limitations must be documented with every security-relevant change.
