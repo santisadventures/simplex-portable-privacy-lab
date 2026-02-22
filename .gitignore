@@ -1,0 +1,23 @@
+# Rust
+/target/
+**/*.rs.bk
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Editors/IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Runtime artifacts
+**/.securechat/
+*.log
+/tmp/
+
+# Local experiments
+notes/
