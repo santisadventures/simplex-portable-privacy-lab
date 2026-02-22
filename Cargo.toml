@@ -4,8 +4,8 @@ version = "0.1.0"
 edition = "2024"
 description = "Privacy-First portable communication protocol research lab over SimpleX transport"
 license = "MIT"
-repository = "https://github.com/santisjoystickcoding/simplex-portable-privacy-lab"
-keywords = ["privacy", "p2p", "cybersecurity", "networking", "research"]
+repository = "https://github.com/santisadventures/simplex-portable-privacy-lab"
+keywords = ["privacy", "p2p", "cybersecurity", "networking", "protocol-design"]
 categories = ["network-programming", "cryptography", "command-line-utilities"]
 
 [dependencies]
