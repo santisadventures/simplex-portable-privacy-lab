@@ -81,43 +81,43 @@ chmod +x "$USB_A/Chat macOS" "$USB_B/Chat macOS"
 "$BIN" init "$USB_B" "SESSION_B" "$PASS_B"
 
 cat > "$USB_A/MANUAL_STAGE1.txt" <<'TXT'
-ETAPA 1 (MAC)
+STAGE 1 (MACOS)
 
-1) Abrir: Chat macOS
-2) Ingresar password del USB
-3) Esperar sincronizacion automatica (cada 3 segundos)
-4) Escribir tu mensaje y Enter (el destino es fijo)
+1) Open: Chat macOS
+2) Enter the USB password
+3) Wait for automatic sync (every 3 seconds)
+4) Type your message and press Enter (destination is fixed)
 
-Passwords actuales:
+Current passwords:
 - SESSION_A: PasswordA
 - SESSION_B: PasswordB
 
-Uso:
+Usage:
 - SESSION_A habla con SESSION_B
 - SESSION_B habla con SESSION_A
-- Comandos: /sync, /help, /quit
-- Salir: /quit (recomendado) o Ctrl+C
-- Borrado: los mensajes que se muestran (leidos) se intentan borrar luego de 15 minutos.
+- Commands: /sync, /help, /quit
+- Exit: /quit (recommended) or Ctrl+C
+- Deletion: displayed (read) messages are scheduled for deletion after 15 minutes.
 TXT
 
 cat > "$USB_B/MANUAL_STAGE1.txt" <<'TXT'
-ETAPA 1 (MAC)
+STAGE 1 (MACOS)
 
-1) Abrir: Chat macOS
-2) Ingresar password del USB
-3) Esperar sincronizacion automatica (cada 3 segundos)
-4) Escribir tu mensaje y Enter (el destino es fijo)
+1) Open: Chat macOS
+2) Enter the USB password
+3) Wait for automatic sync (every 3 seconds)
+4) Type your message and press Enter (destination is fixed)
 
-Passwords actuales:
+Current passwords:
 - SESSION_A: PasswordA
 - SESSION_B: PasswordB
 
-Uso:
+Usage:
 - SESSION_A habla con SESSION_B
 - SESSION_B habla con SESSION_A
-- Comandos: /sync, /help, /quit
-- Salir: /quit (recomendado) o Ctrl+C
-- Borrado: los mensajes que se muestran (leidos) se intentan borrar luego de 15 minutos.
+- Commands: /sync, /help, /quit
+- Exit: /quit (recommended) or Ctrl+C
+- Deletion: displayed (read) messages are scheduled for deletion after 15 minutes.
 TXT
 
 echo "Stage 1 deployed:"

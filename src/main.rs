@@ -488,7 +488,7 @@ fn schedule_delete_sent_message(
 
 fn sync_pending_messages(simplex_bin: &str, usb_root: &Path, label: &str) {
     let peer = peer_alias_for_label(label);
-    println!("Sincronizando mensajes pendientes...");
+    println!("Syncing pending messages...");
     let tail_cmd = format!("/tail @{} 50", peer);
     match run_simplex_cmd(simplex_bin, usb_root, label, &tail_cmd, "6") {
         Ok(out) => {
@@ -501,7 +501,7 @@ fn sync_pending_messages(simplex_bin: &str, usb_root: &Path, label: &str) {
                 }
             }
             if !found {
-                println!("Sin mensajes nuevos.");
+                println!("No new messages.");
             }
         }
         Err(e) => eprintln!("{e}"),
@@ -639,7 +639,7 @@ fn start_simplex_pty(
                             }
                             drop(d);
                             println!("\n{}", format_chat_line(&peer, &msg));
-                            print!("mensaje> ");
+                            print!("message> ");
                             let _ = io::stdout().flush();
                             // Treat printed inbound messages as "read": delete after TTL.
                             schedule_delete_sent_message(
@@ -709,27 +709,27 @@ fn interactive_ui() -> Result<(), String> {
     println!("==============================");
     println!();
 
-    print!("Password USB: ");
+    print!("USB password: ");
     io::stdout()
         .flush()
         .map_err(|e| format!("stdout flush: {e}"))?;
     let password = read_password().map_err(|e| format!("password read error: {e}"))?;
     if password.trim().is_empty() {
-        return Err("password vacio".to_string());
+        return Err("empty password".to_string());
     }
 
     cmd_unlock(&usb_root, password.trim())?;
     println!();
-    println!("Desbloqueado correctamente.");
+    println!("USB unlocked successfully.");
     println!();
     let simplex_bin = resolve_simplex_bin(&usb_root)?;
     cmd_simplex_check(&simplex_bin)?;
     let peer_alias = peer_alias_for_label(&label);
 
     println!("Ctrl+C para salir.");
-    println!("Destino fijo: {peer_alias}");
-    println!("Escribi tu mensaje y presiona Enter.");
-    println!("Comandos: /sync, /help, /quit");
+    println!("Fixed destination: {peer_alias}");
+    println!("Type your message and press Enter.");
+    println!("Commands: /sync, /help, /quit");
     println!();
 
     // Keep a small dedupe window so /tail polling doesn't spam repeats.
@@ -762,7 +762,7 @@ fn interactive_ui() -> Result<(), String> {
         .map_err(|e| format!("ctrlc handler: {e}"))?;
     }
 
-    println!("Sincronizando mensajes pendientes...");
+    println!("Syncing pending messages...");
     simplex_pty_send(&sp, &format!("/tail @{} 50", peer_alias));
     println!();
 
@@ -770,7 +770,7 @@ fn interactive_ui() -> Result<(), String> {
     poll_tail_loop(sp_h.clone(), peer_alias.to_string());
 
     loop {
-        print!("mensaje> ");
+        print!("message> ");
         io::stdout()
             .flush()
             .map_err(|e| format!("stdout flush: {e}"))?;
@@ -783,7 +783,7 @@ fn interactive_ui() -> Result<(), String> {
             continue;
         }
         if line == "/quit" {
-            println!("Saliendo.");
+            println!("Exiting.");
             sp.running.store(false, Ordering::Relaxed);
             simplex_pty_send(&sp, "/quit");
             let _ = sync_runtime_to_backup(&usb_root, &sp.runtime_db_prefix);
@@ -793,9 +793,9 @@ fn interactive_ui() -> Result<(), String> {
             break;
         }
         if line == "/help" {
-            println!("Destino fijo: {peer_alias}");
-            println!("Escribi solo el mensaje, sin alias.");
-            println!("Comandos: /sync, /help, /quit");
+            println!("Fixed destination: {peer_alias}");
+            println!("Type only the message, no alias required.");
+            println!("Commands: /sync, /help, /quit");
             continue;
         }
         if line == "/sync" {
